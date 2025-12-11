@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Puter Test</title>
+<script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+<h2>Puter.js Test</h2>
+<button onclick="puter.ai.chat('Hello',{model:'gpt-5-nano'}).then(r=>puter.print(r))">Chat AI</button>
+<div id="out"></div>
+<script>
+function append(text){
+    const div = document.getElementById('out');
+    div.innerHTML += text + '<br>';
+}
+window.puter.print = append; // konsolga emas, sahifaga chiqarish
+</script>
+</body>
+</html>
