@@ -2,19 +2,31 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Puter Test</title>
+<title>Puter.js Test - GPT-4</title>
 <script src="https://js.puter.com/v2/"></script>
 </head>
 <body>
-<h2>Puter.js Test</h2>
-<button onclick="puter.ai.chat('Hello',{model:'gpt-5-nano'}).then(r=>puter.print(r))">Chat AI</button>
+<h2>Puter.js Test - GPT-4</h2>
+
+<input id="q" placeholder="Savol yozing">
+<button onclick="send()">Yuborish</button>
+
 <div id="out"></div>
+
 <script>
+// Javoblarni chiqarish funksiyasi
 function append(text){
-    const div = document.getElementById('out');
-    div.innerHTML += text + '<br>';
+    document.getElementById('out').innerHTML += text + '<br>';
 }
-window.puter.print = append; // konsolga emas, sahifaga chiqarish
+window.puter.print = append;
+
+// Savol yuborish
+function send(){
+    let prompt = document.getElementById('q').value;
+    puter.ai.chat(prompt, { model: "gpt-4" })  // GPT-4 ishlatilmoqda
+        .then(r => puter.print("AI: "+r));
+}
 </script>
+
 </body>
 </html>
